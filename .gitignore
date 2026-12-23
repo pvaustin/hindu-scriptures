@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Local data dumps & exports
+data/
+*.csv
+*.json
+*.graphml
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -2,6 +2,7 @@ from src.graph_db import ScriptureGraph
 from src.seed_hierarchy import seed
 from src.scrapers.wikipedia_api import fetch_category_members
 from src.scrapers.gretil_scraper import fetch_gretil_catalog
+from src.scrapers.wisdomlib_scraper import fetch_all_wisdomlib_sections
 
 
 CATEGORY_MAPPINGS = [
@@ -45,6 +46,24 @@ def main():
                 props={
                     "source": item["source"],
                     "gretil_section": item["section"],
+                    "url": item["url"],
+                },
+            )
+            graph.link_nodes(item["parent_id"], node_id)
+
+        # 4. Pull chapter/section depth from Wisdom Library
+        print("Fetching Wisdom Library book sections...")
+        wl_items = fetch_all_wisdomlib_sections()
+        print(f"Found {len(wl_items)} Wisdom Library sections.")
+
+        for item in wl_items:
+            node_id = f"{item['parent_id']}:wl:{item['slug']}"
+            graph.upsert_node(
+                node_id=node_id,
+                name=item["title"],
+                label="Section",
+                props={
+                    "source": item["source"],
                     "url": item["url"],
                 },
             )

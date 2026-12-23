@@ -1,4 +1,5 @@
 from src.graph_db import ScriptureGraph
+from src.seed_catalogs import seed_catalogs
 
 BACKBONE = [
     # (id, name, label, parent_id)
@@ -218,3 +219,6 @@ def seed(graph: ScriptureGraph):
         graph.upsert_node(node_id, name, label)
         if parent_id:
             graph.link_nodes(parent_id, node_id)
+
+    # Seed comprehensive canonical catalogs (108 Upanishads, Sutras, 18 Upapuranas, Itihasa/Agamas)
+    seed_catalogs(graph)
